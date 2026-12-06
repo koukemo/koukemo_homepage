@@ -34,7 +34,7 @@ nav a { font-size: 0.875rem; font-weight: 650; }
 .skip { position: absolute; left: 1rem; top: -10rem; }
 .skip:focus { top: 1rem; padding: 0.6rem; background: var(--paper); }
 
-.hero { padding-block: clamp(3rem, 8vw, 7rem); }
+.hero { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .hero h1 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
@@ -43,7 +43,13 @@ nav a { font-size: 0.875rem; font-weight: 650; }
   font-size: clamp(3.5rem, 12vw, 8.5rem);
   line-height: 0.95;
 }
-.hero p { margin: 1.6rem 0 0; color: var(--muted); }
+.hero .intro {
+  max-width: 36rem;
+  margin: 1.4rem 0;
+  color: var(--ink);
+  font-size: clamp(1.08rem, 2.4vw, 1.35rem);
+  font-weight: 600;
+}
 .section { border-top: 1px solid var(--line); padding-block: 2rem 3rem; }
 h2 { margin: 0 0 1.5rem; font-size: 1.4rem; }
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
@@ -57,7 +63,8 @@ p { line-height: 1.85; }
 .button { display: inline-block; padding: 0.58rem 0.85rem; background: var(--green); color: white; text-decoration: none; }
 .button:hover { background: #1c4533; }
 .about { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 0 1rem; }
-.about p { margin-top: 0; color: var(--muted); }
+.about p { max-width: 40rem; margin: 0 0 0.85rem; color: var(--muted); }
+.about p:last-child { margin-bottom: 0; }
 .footer { border-top: 1px solid var(--line); padding-block: 1rem 2rem; }
 
 @media (max-width: 36rem) {
