@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="koukemo の個人サイト。公開している開発ツールやソフトウェアを紹介します。">
-  <title>koukemo | 公開プロジェクト</title>
+  <meta name="description" content="koukemo の個人サイト。開発の手間を減らすツール、判断の経緯を記録するソフトウェア、ロボティクス関連の公開作品を紹介します。">
+  <title>koukemo | プロフィールと公開プロジェクト</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,17 +12,29 @@
   <header class="frame top">
     <a class="wordmark" href="./">koukemo<span aria-hidden="true">.</span></a>
     <nav aria-label="メインメニュー">
-      <a href="#projects">プロジェクト</a>
       <a href="#about">プロフィール</a>
+      <a href="#projects">公開プロジェクト</a>
     </nav>
   </header>
   <main class="frame" id="main">
     <section class="hero" aria-labelledby="title">
       <h1 id="title">koukemo<span aria-hidden="true">.</span></h1>
-      <p>公開している開発ツールやソフトウェアを紹介します。</p>
+      <p class="intro">開発の手間を減らすツールや、データを扱いやすくするソフトウェアを作っています。</p>
+      <div class="actions">
+        <a class="button" href="#projects">公開プロジェクトを見る <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/koukemo">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://qiita.com/koukemo">Qiita <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="section about" id="about">
+      <h2>プロフィール</h2>
+      <div>
+        <p>koukemo です。何度も手で実行するコマンドをまとめたり、ロボットが計測したデータを別のツールで開ける形に変換したりするソフトウェアを作っています。</p>
+        <p>最近は、何を決めたかに加えて、その判断のきっかけや結果までたどれるようにするための SDK「Morivyx」も開発しています。</p>
+      </div>
     </section>
     <section class="section" id="projects">
-      <h2>プロジェクト</h2>
+      <h2>公開プロジェクト</h2>
       <ul class="projects">
         <li class="project featured">
           <div>
@@ -38,23 +50,16 @@
         <li class="project">
           <span class="category">SDK・仕様</span>
           <h3>Morivyx</h3>
-          <p>Morivyx のコア SDK、仕様書、仕様への準拠を確認するテストを公開しています。</p>
+          <p>目標や判断、その根拠と結果のつながりを記録するための開発キットです。Node.js と Python の実装や利用手順を公開しています。</p>
           <a href="https://github.com/koukemo/morivyx">GitHub で見る <span aria-hidden="true">↗</span></a>
         </li>
         <li class="project">
           <span class="category">ロボティクス</span>
           <h3>PointCloud2ToPcd</h3>
-          <p>ROS の PointCloud2 形式の点群データを PCD ファイルに変換するツールです。</p>
+          <p>ロボットが計測した形状を表す点の集まりを、あとから別のツールで開けるファイルに変換します。ROS の PointCloud2 から PCD 形式に変換できます。</p>
           <a href="https://github.com/koukemo/PointCloud2ToPcd">GitHub で見る <span aria-hidden="true">↗</span></a>
         </li>
       </ul>
-    </section>
-    <section class="section about" id="about">
-      <h2>プロフィール</h2>
-      <div>
-        <p>koukemo として、コマンドラインツールやロボティクス関連のコードを GitHub で公開しています。</p>
-        <a href="https://github.com/koukemo">GitHub プロフィール <span aria-hidden="true">↗</span></a>
-      </div>
     </section>
   </main>
   <footer class="frame footer"><a href="./">koukemo<span aria-hidden="true">.</span></a></footer>
