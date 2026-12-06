@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="koukemo の個人サイト。開発の手間を減らすツール、判断の経緯を記録するソフトウェア、ロボティクス関連の公開作品を紹介します。">
+  <meta name="description" content="koukemo の個人サイト。XR、AI-DLC、小さなツールづくり。公開プロジェクトとプロフィールを紹介します。">
+  <meta name="theme-color" content="#090d14">
   <title>koukemo | プロフィールと公開プロジェクト</title>
   <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
@@ -16,52 +18,91 @@
       <a href="#projects">公開プロジェクト</a>
     </nav>
   </header>
+
   <main class="frame" id="main">
     <section class="hero" aria-labelledby="title">
-      <h1 id="title">koukemo<span aria-hidden="true">.</span></h1>
-      <p class="intro">開発の手間を減らすツールや、データを扱いやすくするソフトウェアを作っています。</p>
-      <div class="actions">
-        <a class="button" href="#projects">公開プロジェクトを見る <span aria-hidden="true">↓</span></a>
-        <a href="https://github.com/koukemo">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://qiita.com/koukemo">Qiita <span aria-hidden="true">↗</span></a>
+      <div class="hero-copy">
+        <h1 id="title">koukemo<span aria-hidden="true">.</span></h1>
+        <p class="hero-fields">XR、AI-DLC、小さなツールづくり。</p>
+        <p>HoloLens や Unity を使った試作、AI と人が協力する開発プロセス、日々の作業を少し楽にする道具づくりが得意です。文鳥が好きです。</p>
+        <div class="actions">
+          <a class="button" href="#projects">作品を見る <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/koukemo">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://qiita.com/koukemo">Qiita <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="bird-portrait">
+        <img src="buncho.webp" width="800" height="800" alt="黒い頭と白い頬、銀灰色の羽を持つ文鳥のイラスト">
       </div>
     </section>
-    <section class="section about" id="about">
-      <h2>プロフィール</h2>
-      <div>
-        <p>koukemo です。何度も手で実行するコマンドをまとめたり、ロボットが計測したデータを別のツールで開ける形に変換したりするソフトウェアを作っています。</p>
-        <p>最近は、何を決めたかに加えて、その判断のきっかけや結果までたどれるようにするための SDK「Morivyx」も開発しています。</p>
-      </div>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">得意なこと</h2>
+      <dl class="specialties">
+        <div>
+          <dt>XR</dt>
+          <dd>HoloLens 2 や Unity を使って、現実の空間やセンサーのデータを扱う仕組みを試作します。</dd>
+        </div>
+        <div>
+          <dt>AI-DLC</dt>
+          <dd>要件整理から実装・検証まで AI を活用し、人が判断を重ねながら開発を進める方法です。</dd>
+        </div>
+        <div>
+          <dt>小さなツールづくり</dt>
+          <dd>コマンドの一括実行やデータ形式の変換など、繰り返す作業を手軽にするツールを作ります。</dd>
+        </div>
+      </dl>
     </section>
-    <section class="section" id="projects">
-      <h2>公開プロジェクト</h2>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-header">
+        <h2 id="projects-title">公開プロジェクト</h2>
+        <div class="filters" role="group" aria-label="作品を分野で絞り込む" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+          <button type="button" data-filter="xr" aria-pressed="false">XR</button>
+          <button type="button" data-filter="design" aria-pressed="false">開発・設計</button>
+          <button type="button" data-filter="tools" aria-pressed="false">ツール</button>
+        </div>
+      </div>
+      <p class="sr-only" id="project-status" role="status"></p>
       <ul class="projects">
-        <li class="project featured">
-          <div>
-            <span class="category">CLI ツール</span>
-            <h3>ToolUpdateCollector</h3>
-            <p>登録したコマンドをまとめて実行するターミナル向けツール。開発ツールの更新など、繰り返し使うコマンドを一か所から実行できます。</p>
-          </div>
-          <div class="actions">
-            <a class="button" href="https://github.com/koukemo/ToolUpdateCollector/releases/latest">最新版の配布ページ <span aria-hidden="true">↗</span></a>
+        <li class="project" data-category="tools">
+          <span class="category">CLI ツール</span>
+          <h3>ToolUpdateCollector</h3>
+          <p>ツールの更新など、よく使うコマンドを登録して、ターミナルからまとめて実行できます。</p>
+          <div class="actions project-links">
+            <a href="https://github.com/koukemo/ToolUpdateCollector/releases/latest">最新版 <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/koukemo/ToolUpdateCollector">ソースコード <span aria-hidden="true">↗</span></a>
           </div>
         </li>
-        <li class="project">
+        <li class="project" data-category="xr">
+          <span class="category">XR・フォーク</span>
+          <h3>HoloLens 2 Research Mode</h3>
+          <p>HoloLens 2 の Research Mode を Unity で扱うためのプラグインのフォークです。</p>
+          <div class="actions project-links">
+            <a href="https://github.com/koukemo/HoloLens2-ResearchMode-Unity">GitHub で見る <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="project" data-category="design">
           <span class="category">SDK・仕様</span>
           <h3>Morivyx</h3>
-          <p>目標や判断、その根拠と結果のつながりを記録するための開発キットです。Node.js と Python の実装や利用手順を公開しています。</p>
-          <a href="https://github.com/koukemo/morivyx">GitHub で見る <span aria-hidden="true">↗</span></a>
+          <p>目標や判断、その根拠と結果のつながりを記録するための開発キットです。Node.js と Python に対応しています。</p>
+          <div class="actions project-links">
+            <a href="https://github.com/koukemo/morivyx">GitHub で見る <span aria-hidden="true">↗</span></a>
+          </div>
         </li>
-        <li class="project">
-          <span class="category">ロボティクス</span>
+        <li class="project" data-category="tools">
+          <span class="category">点群データ変換</span>
           <h3>PointCloud2ToPcd</h3>
-          <p>ロボットが計測した形状を表す点の集まりを、あとから別のツールで開けるファイルに変換します。ROS の PointCloud2 から PCD 形式に変換できます。</p>
-          <a href="https://github.com/koukemo/PointCloud2ToPcd">GitHub で見る <span aria-hidden="true">↗</span></a>
+          <p>ロボットが計測した点群を別のツールでも開けるよう、ROS の PointCloud2 から PCD ファイルに変換します。</p>
+          <div class="actions project-links">
+            <a href="https://github.com/koukemo/PointCloud2ToPcd">GitHub で見る <span aria-hidden="true">↗</span></a>
+          </div>
         </li>
       </ul>
     </section>
   </main>
+
   <footer class="frame footer"><a href="./">koukemo<span aria-hidden="true">.</span></a></footer>
 </body>
 </html>
