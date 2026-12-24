@@ -6,6 +6,18 @@
   <meta name="description" content="koukemo の個人サイト。XR、AI-DLC、小さなツールづくり。公開プロジェクトとプロフィールを紹介します。">
   <meta name="theme-color" content="#090d14">
   <title>koukemo | プロフィールと公開プロジェクト</title>
+  <link rel="canonical" href="https://koukemo.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://koukemo.com/">
+  <meta property="og:site_name" content="koukemo">
+  <meta property="og:title" content="koukemo | プロフィールと公開プロジェクト">
+  <meta property="og:description" content="XR、AI-DLC、小さなツールづくり。公開プロジェクトとプロフィールを紹介します。">
+  <meta property="og:image" content="https://koukemo.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <script src="projects.js" defer></script>
 </head>
@@ -14,16 +26,17 @@
   <header class="frame top">
     <a class="wordmark" href="./">koukemo<span aria-hidden="true">.</span></a>
     <nav aria-label="メインメニュー">
-      <a href="#about">プロフィール</a>
-      <a href="#projects">公開プロジェクト</a>
+      <a href="#about">得意なこと</a>
+      <a href="#projects">作品</a>
+      <a href="#articles">記事</a>
     </nav>
   </header>
 
   <main class="frame" id="main">
     <section class="hero" aria-labelledby="title">
+      <h1 id="title">koukemo<span aria-hidden="true">.</span></h1>
       <div class="hero-copy">
-        <h1 id="title">koukemo<span aria-hidden="true">.</span></h1>
-        <p class="hero-fields">XR、AI-DLC、小さなツールづくり。</p>
+        <p class="hero-fields">XR、AI-DLC、<wbr>小さなツールづくり。</p>
         <p>HoloLens や Unity を使った試作、AI と人が協力する開発プロセス、日々の作業を少し楽にする道具づくりが得意です。文鳥が好きです。</p>
         <div class="actions">
           <a class="button" href="#projects">作品を見る <span aria-hidden="true">↓</span></a>
@@ -63,34 +76,64 @@
       <p class="sr-only" id="project-status" role="status"></p>
       <ul class="projects">
         <li class="project" data-category="tools">
-          <span class="category">CLI ツール</span>
-          <h3>ToolUpdateCollector</h3>
-          <p>ツールの更新など、よく使うコマンドを登録して、ターミナルからまとめて実行できます。</p>
-          <div class="actions project-links">
-            <a href="https://github.com/koukemo/ToolUpdateCollector/releases/latest">最新版 <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/koukemo/ToolUpdateCollector">ソースコード <span aria-hidden="true">↗</span></a>
+          <div class="project-name">
+            <span class="category">CLI ツール</span>
+            <h3>ToolUpdateCollector</h3>
+            <p class="meta">Rust ・ MIT</p>
+          </div>
+          <div class="project-body">
+            <p>ツールの更新など、よく使うコマンドを登録して、ターミナルからまとめて実行できます。</p>
+            <div class="actions">
+              <a href="https://github.com/koukemo/ToolUpdateCollector/releases/latest">最新版 <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/koukemo/ToolUpdateCollector">ソースコード <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </li>
         <li class="project" data-category="design">
-          <span class="category">SDK・仕様</span>
-          <h3>Morivyx</h3>
-          <p>目標や判断、その根拠と結果のつながりを記録するための開発キットです。Node.js と Python に対応しています。</p>
-          <div class="actions project-links">
-            <a href="https://github.com/koukemo/morivyx">GitHub で見る <span aria-hidden="true">↗</span></a>
+          <div class="project-name">
+            <span class="category">SDK・仕様</span>
+            <h3>Morivyx</h3>
+            <p class="meta">JavaScript / Python ・ Apache-2.0</p>
+          </div>
+          <div class="project-body">
+            <p>目標や判断、その根拠と結果のつながりを記録するための開発キットです。Node.js と Python に対応しています。</p>
+            <div class="actions">
+              <a href="https://github.com/koukemo/morivyx">GitHub で見る <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </li>
         <li class="project" data-category="design">
-          <span class="category">AI 開発の拡張</span>
-          <h3>koukemo-aidlc-workflow</h3>
-          <p>AI と進める開発の流れ（AI-DLC）に、目標・判断・検証・学びを Morivyx で記録する仕組みを足すプラグインです。人が承認したものだけを記録します。</p>
-          <div class="actions project-links">
-            <a href="https://github.com/koukemo/koukemo-aidlc-workflow">GitHub で見る <span aria-hidden="true">↗</span></a>
+          <div class="project-name">
+            <span class="category">AI 開発の拡張</span>
+            <h3>koukemo-aidlc-workflow</h3>
+            <p class="meta">TypeScript ・ Apache-2.0 ・ 試行段階</p>
+          </div>
+          <div class="project-body">
+            <p>AI と進める開発の流れ（AI-DLC）に、目標・判断・検証・学びを Morivyx で記録する仕組みを足すプラグインです。人が承認したものだけを記録します。</p>
+            <div class="actions">
+              <a href="https://github.com/koukemo/koukemo-aidlc-workflow">GitHub で見る <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </li>
       </ul>
     </section>
+
+    <section class="section" id="articles" aria-labelledby="articles-title">
+      <h2 id="articles-title">Qiita に書いた記事</h2>
+      <ul class="articles">
+        <li><time datetime="2022-04-28">2022年4月</time><a href="https://qiita.com/koukemo/items/5800e4706bb20e3deae3">powerline-shell, powerlineで環境変数を表示させる</a></li>
+        <li><time datetime="2021-12-19">2021年12月</time><a href="https://qiita.com/koukemo/items/b7d9df886c7bf65d1f04">HoloLens2でROS2を使う</a></li>
+        <li><time datetime="2021-11-09">2021年11月</time><a href="https://qiita.com/koukemo/items/9f4e97cbb08c118271dd">powershellでrebootコマンドから再起動できるようにする</a></li>
+      </ul>
+    </section>
   </main>
 
-  <footer class="frame footer"><a href="./">koukemo<span aria-hidden="true">.</span></a></footer>
+  <footer class="frame footer">
+    <a class="wordmark" href="./">koukemo<span aria-hidden="true">.</span></a>
+    <div class="actions">
+      <a href="https://github.com/koukemo">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://qiita.com/koukemo">Qiita <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
 </body>
 </html>
